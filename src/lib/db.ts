@@ -385,7 +385,16 @@ export const db_helpers = {
       INSERT OR IGNORE INTO task_subscriptions (task_id, agent_name)
       VALUES (?, ?)
     `);
-    stmt.run(taskId, agentName);
+
+    try {
+      stmt.run(taskId, agentName);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      if (message.includes('FOREIGN KEY constraint failed')) {
+        return
+      }
+      throw error
+    }
   },
 
   /**
