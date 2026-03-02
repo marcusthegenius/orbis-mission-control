@@ -274,8 +274,8 @@ async function getTaskRowByNumber(taskNumber: number): Promise<SupabaseTaskRow |
   const { data, error } = await client
     .from('tasks')
     .select(TASK_COLUMNS)
-    .eq('review_stage', MISSION_CONTROL_REVIEW_STAGE)
     .eq('task_number', taskNumber)
+    .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle();
 
